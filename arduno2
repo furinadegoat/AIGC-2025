@@ -1,0 +1,36 @@
+int button = 2;
+void blink_led(int led_pin, int cnt, int delayms){
+  for(int i = 0; i < cnt; i++){
+    digitalWrite(led_pin, HIGH);
+    delay(delayms);
+    digitalWrite(led_pin, LOW);
+    delay(delayms);
+  }
+  }
+int led1Pin = 9;
+int led2Pin = 10;
+ int led3Pin = 11;
+ int buttonCount = 0;
+void setup()
+{
+  pinMode(button, INPUT);
+  pinMode(led1Pin, OUTPUT);
+  pinMode(led2Pin, OUTPUT);
+  pinMode(led3Pin, OUTPUT);
+}
+int delay_ms = 100;
+void loop()
+{
+  if(digitalRead(button) == HIGH){
+    buttonCount++;
+    delay(50);
+    if (buttonCount == 5){
+    	delay_ms = delay_ms + 200;
+      	buttonCount = 0;
+    }
+      blink_led(led1Pin, buttonCount,delay_ms);
+    
+    blink_led(led2Pin, buttonCount,delay_ms);
+      blink_led(led3Pin, buttonCount,delay_ms);
+  }
+}
